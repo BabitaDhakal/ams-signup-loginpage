@@ -1,6 +1,6 @@
+import AdminDashboard from "./assets/AdminDashboard.jsx";
 import React, { useState } from "react";
 import "./App.css";
-
 /* =========================
    LOGIN / SIGNUP
 ========================= */
@@ -32,11 +32,7 @@ function AuthPage({ onLogin }) {
       return;
     }
 
-    if (role === "Student") {
-      onLogin();
-    } else {
-      alert(`${role} portal will be added in the next step.`);
-    }
+    onLogin(role);
   };
 
   return (
@@ -1094,6 +1090,1681 @@ function ProfilePage() {
     </>
   );
 }
+/* =====================================================
+   TEACHER PORTAL
+===================================================== */
+
+function TeacherPortal({ onLogout }) {
+  const [activePage, setActivePage] = useState("Dashboard");
+
+  const navigation = [
+    {
+      name: "Dashboard",
+      icon: "▦",
+    },
+    {
+      name: "My Classes",
+      icon: "▤",
+    },
+    {
+      name: "Mark Attendance",
+      icon: "✓",
+    },
+    {
+      name: "Attendance Records",
+      icon: "◫",
+    },
+    {
+      name: "Assignments",
+      icon: "▣",
+    },
+    {
+      name: "Leave Notes",
+      icon: "◌",
+    },
+    {
+      name: "Notices",
+      icon: "▱",
+    },
+  ];
+
+  const renderPage = () => {
+    switch (activePage) {
+      case "Dashboard":
+        return (
+          <TeacherDashboard
+            setActivePage={setActivePage}
+          />
+        );
+
+      case "My Classes":
+        return <TeacherClasses />;
+
+      case "Mark Attendance":
+        return <MarkAttendance />;
+
+      case "Attendance Records":
+        return <TeacherAttendanceRecords />;
+
+      case "Assignments":
+        return <Assignments />;
+
+      case "Leave Notes":
+        return <LeaveNotes />;
+
+      case "Notices":
+        return <TeacherNotices />;
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="teacher-app">
+
+      {/* SIDEBAR */}
+      <aside className="teacher-sidebar">
+
+        <div className="teacher-logo">
+
+          <div className="teacher-logo-box">
+            A
+          </div>
+
+          <span>AttendX</span>
+
+        </div>
+
+        <div className="teacher-menu">
+
+          <p className="teacher-menu-title">
+            MENU
+          </p>
+
+          {navigation.map((item) => (
+            <button
+              key={item.name}
+              className={`teacher-nav-item ${
+                activePage === item.name
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() =>
+                setActivePage(item.name)
+              }
+            >
+
+              <span className="teacher-nav-icon">
+                {item.icon}
+              </span>
+
+              <span>{item.name}</span>
+
+            </button>
+          ))}
+
+        </div>
+
+        <div className="teacher-sidebar-bottom">
+
+          <div className="teacher-user">
+
+            <div className="teacher-avatar">
+              T
+            </div>
+
+            <div>
+              <strong>
+                Teacher
+              </strong>
+
+              <small>
+                Faculty
+              </small>
+            </div>
+
+          </div>
+
+          <button
+            className="teacher-logout"
+            onClick={onLogout}
+          >
+            ⇥
+            <span>Logout</span>
+          </button>
+
+        </div>
+
+      </aside>
+
+
+      {/* MAIN */}
+      <main className="teacher-main">
+
+        {/* TOPBAR */}
+        <header className="teacher-topbar">
+
+          <div className="teacher-topbar-left">
+            <button className="teacher-mobile-menu">
+              ☰
+            </button>
+          </div>
+
+          <div className="teacher-topbar-right">
+
+            <button className="teacher-notification">
+              ♧
+              <span></span>
+            </button>
+
+            <div className="teacher-profile-mini">
+
+              <div className="teacher-avatar small">
+                T
+              </div>
+
+              <strong>
+                Teacher
+              </strong>
+
+              <span>⌄</span>
+
+            </div>
+
+          </div>
+
+        </header>
+
+        <div className="teacher-content">
+          {renderPage()}
+        </div>
+
+      </main>
+
+    </div>
+  );
+}
+
+
+/* =====================================================
+   TEACHER DASHBOARD
+===================================================== */
+
+function TeacherDashboard({ setActivePage }) {
+
+  const schedule = [
+    {
+      time: "08:00 AM",
+      className: "BCA 1st Sem",
+      subject: "DBMS",
+      room: "Lab 1",
+    },
+    {
+      time: "11:00 AM",
+      className: "BCA 2nd Sem",
+      subject: "Java",
+      room: "Lab 2",
+    },
+    {
+      time: "01:00 PM",
+      className: "BCA 3rd Sem",
+      subject: "Operating Systems",
+      room: "Lab 3",
+    },
+  ];
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <h1>Dashboard</h1>
+
+        <p>
+          Good morning, Teacher 👋
+        </p>
+
+      </div>
+
+
+      {/* STAT CARDS */}
+      <div className="teacher-stat-grid">
+
+        <div className="teacher-stat-card">
+
+          <div className="stat-icon green">
+            ▤
+          </div>
+
+          <span>My Classes</span>
+
+          <strong>5</strong>
+
+        </div>
+
+        <div className="teacher-stat-card">
+
+          <div className="stat-icon blue">
+            ◷
+          </div>
+
+          <span>Today's Classes</span>
+
+          <strong>3</strong>
+
+        </div>
+
+        <div className="teacher-stat-card">
+
+          <div className="stat-icon orange">
+            !
+          </div>
+
+          <span>Pending Attendance</span>
+
+          <strong>2</strong>
+
+        </div>
+
+      </div>
+
+
+      {/* TODAY'S SCHEDULE */}
+      <section className="teacher-panel">
+
+        <div className="teacher-panel-header">
+
+          <div>
+            <h2>Today's Schedule</h2>
+            <p>Your classes for today</p>
+          </div>
+
+        </div>
+
+        <div className="teacher-table-wrapper">
+
+          <table className="teacher-table">
+
+            <thead>
+
+              <tr>
+                <th>Time</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Room</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {schedule.map((item) => (
+
+                <tr key={item.time}>
+
+                  <td>{item.time}</td>
+
+                  <td>
+                    <strong>
+                      {item.className}
+                    </strong>
+                  </td>
+
+                  <td>{item.subject}</td>
+
+                  <td>{item.room}</td>
+
+                  <td>
+
+                    <button
+                      className="small-green-button"
+                      onClick={() =>
+                        setActivePage(
+                          "Mark Attendance"
+                        )
+                      }
+                    >
+                      Mark
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              ))}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      {/* QUICK ACTIONS */}
+      <section className="teacher-panel">
+
+        <div className="teacher-panel-header">
+
+          <div>
+            <h2>Quick Actions</h2>
+            <p>Frequently used tools</p>
+          </div>
+
+        </div>
+
+        <div className="quick-action-grid">
+
+          <button
+            onClick={() =>
+              setActivePage("Mark Attendance")
+            }
+            className="quick-action"
+          >
+
+            <div className="quick-action-icon">
+              ✓
+            </div>
+
+            <div>
+              <strong>
+                Mark Attendance
+              </strong>
+
+              <span>
+                Take today's attendance
+              </span>
+            </div>
+
+          </button>
+
+
+          <button
+            onClick={() =>
+              setActivePage(
+                "Attendance Records"
+              )
+            }
+            className="quick-action"
+          >
+
+            <div className="quick-action-icon">
+              ◫
+            </div>
+
+            <div>
+              <strong>
+                Attendance Records
+              </strong>
+
+              <span>
+                View attendance history
+              </span>
+            </div>
+
+          </button>
+
+
+          <button
+            onClick={() =>
+              setActivePage("Assignments")
+            }
+            className="quick-action"
+          >
+
+            <div className="quick-action-icon">
+              ▣
+            </div>
+
+            <div>
+              <strong>
+                Assignments
+              </strong>
+
+              <span>
+                Create and manage assignments
+              </span>
+            </div>
+
+          </button>
+
+
+          <button
+            onClick={() =>
+              setActivePage("Leave Notes")
+            }
+            className="quick-action"
+          >
+
+            <div className="quick-action-icon">
+              ◌
+            </div>
+
+            <div>
+              <strong>
+                Leave Notes
+              </strong>
+
+              <span>
+                Review student leave requests
+              </span>
+            </div>
+
+          </button>
+
+        </div>
+
+      </section>
+
+    </>
+  );
+}
+
+
+/* =====================================================
+   MY CLASSES
+===================================================== */
+
+function TeacherClasses() {
+
+  const classes = [
+    {
+      name: "BCA 1st Semester",
+      subject: "Database Management System",
+      students: 40,
+      schedule: "Mon • Wed • Fri",
+    },
+    {
+      name: "BCA 2nd Semester",
+      subject: "Java Programming",
+      students: 38,
+      schedule: "Tue • Thu",
+    },
+    {
+      name: "BCA 3rd Semester",
+      subject: "Operating Systems",
+      students: 42,
+      schedule: "Mon • Thu",
+    },
+    {
+      name: "BCA 1st Semester",
+      subject: "Web Technology",
+      students: 40,
+      schedule: "Tue • Fri",
+    },
+  ];
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <h1>My Classes</h1>
+
+        <p>
+          Classes and subjects assigned to you.
+        </p>
+
+      </div>
+
+      <div className="class-card-grid">
+
+        {classes.map((item, index) => (
+
+          <div
+            className="class-card"
+            key={index}
+          >
+
+            <div className="class-card-top">
+
+              <div className="class-icon">
+                ▤
+              </div>
+
+              <span>
+                {item.students} Students
+              </span>
+
+            </div>
+
+            <h2>
+              {item.name}
+            </h2>
+
+            <p>
+              {item.subject}
+            </p>
+
+            <div className="class-card-footer">
+
+              <span>
+                ◷ {item.schedule}
+              </span>
+
+              <button>
+                View Class
+              </button>
+
+            </div>
+
+          </div>
+
+        ))}
+
+      </div>
+    </>
+  );
+}
+
+
+/* =====================================================
+   MARK ATTENDANCE
+===================================================== */
+
+function MarkAttendance() {
+
+  const [className, setClassName] =
+    useState("BCA 1st Semester");
+
+  const [subject, setSubject] =
+    useState("DBMS");
+
+  const [date, setDate] =
+    useState("2026-08-29");
+
+  const [students, setStudents] = useState([
+    {
+      id: 1,
+      name: "Bishwash Dhakal",
+      roll: "01",
+      status: "Present",
+    },
+    {
+      id: 2,
+      name: "Ram Sharma",
+      roll: "02",
+      status: "Present",
+    },
+    {
+      id: 3,
+      name: "Sita Thapa",
+      roll: "03",
+      status: "Absent",
+    },
+    {
+      id: 4,
+      name: "Hari Nepal",
+      roll: "04",
+      status: "Present",
+    },
+    {
+      id: 5,
+      name: "Anil KC",
+      roll: "05",
+      status: "Late",
+    },
+    {
+      id: 6,
+      name: "Pooja Yadav",
+      roll: "06",
+      status: "Present",
+    },
+  ]);
+
+  const updateStatus = (id, status) => {
+
+    setStudents(
+      students.map((student) =>
+        student.id === id
+          ? { ...student, status }
+          : student
+      )
+    );
+  };
+
+  const saveAttendance = () => {
+
+    alert(
+      `Attendance saved for ${className} - ${subject}`
+    );
+  };
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <h1>Mark Attendance</h1>
+
+        <p>
+          Dashboard &nbsp;›&nbsp; Mark Attendance
+        </p>
+
+      </div>
+
+
+      {/* FILTERS */}
+      <section className="teacher-panel attendance-form-panel">
+
+        <div className="attendance-filters">
+
+          <div>
+            <label>Class</label>
+
+            <select
+              value={className}
+              onChange={(e) =>
+                setClassName(e.target.value)
+              }
+            >
+              <option>
+                BCA 1st Semester
+              </option>
+
+              <option>
+                BCA 2nd Semester
+              </option>
+
+              <option>
+                BCA 3rd Semester
+              </option>
+            </select>
+          </div>
+
+
+          <div>
+            <label>Subject</label>
+
+            <select
+              value={subject}
+              onChange={(e) =>
+                setSubject(e.target.value)
+              }
+            >
+              <option>DBMS</option>
+              <option>Java</option>
+              <option>Operating Systems</option>
+              <option>Web Technology</option>
+            </select>
+          </div>
+
+
+          <div>
+            <label>Date</label>
+
+            <input
+              type="date"
+              value={date}
+              onChange={(e) =>
+                setDate(e.target.value)
+              }
+            />
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* STUDENTS */}
+      <section className="teacher-panel">
+
+        <div className="teacher-panel-header">
+
+          <div>
+
+            <h2>
+              Students
+            </h2>
+
+            <p>
+              {students.length} students
+            </p>
+
+          </div>
+
+        </div>
+
+        <div className="teacher-table-wrapper">
+
+          <table className="teacher-table">
+
+            <thead>
+
+              <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Roll No.</th>
+                <th>Attendance</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {students.map((student) => (
+
+                <tr key={student.id}>
+
+                  <td>
+                    {student.id}
+                  </td>
+
+                  <td>
+                    <strong>
+                      {student.name}
+                    </strong>
+                  </td>
+
+                  <td>
+                    {student.roll}
+                  </td>
+
+                  <td>
+
+                    <select
+                      className={`attendance-select ${student.status.toLowerCase()}`}
+                      value={student.status}
+                      onChange={(e) =>
+                        updateStatus(
+                          student.id,
+                          e.target.value
+                        )
+                      }
+                    >
+                      <option>
+                        Present
+                      </option>
+
+                      <option>
+                        Absent
+                      </option>
+
+                      <option>
+                        Late
+                      </option>
+                    </select>
+
+                  </td>
+
+                </tr>
+
+              ))}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <div className="attendance-actions">
+
+          <button className="cancel-button">
+            Cancel
+          </button>
+
+          <button
+            className="save-button"
+            onClick={saveAttendance}
+          >
+            Save Attendance
+          </button>
+
+        </div>
+
+      </section>
+
+    </>
+  );
+}
+
+
+/* =====================================================
+   ATTENDANCE RECORDS
+===================================================== */
+
+function TeacherAttendanceRecords() {
+
+  const records = [
+    ["28 Aug 2026", "BCA 1st Sem", "DBMS", 38, 2],
+    ["27 Aug 2026", "BCA 2nd Sem", "Java", 35, 3],
+    ["27 Aug 2026", "BCA 3rd Sem", "OS", 40, 2],
+    ["26 Aug 2026", "BCA 1st Sem", "DBMS", 36, 4],
+    ["25 Aug 2026", "BCA 2nd Sem", "Java", 37, 1],
+  ];
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <h1>
+          Attendance Records
+        </h1>
+
+        <p>
+          Review previously recorded attendance.
+        </p>
+
+      </div>
+
+
+      <section className="teacher-panel">
+
+        <div className="record-filters">
+
+          <select>
+            <option>All Classes</option>
+            <option>BCA 1st Semester</option>
+            <option>BCA 2nd Semester</option>
+          </select>
+
+          <select>
+            <option>All Subjects</option>
+            <option>DBMS</option>
+            <option>Java</option>
+            <option>Operating Systems</option>
+          </select>
+
+          <input
+            type="date"
+          />
+
+        </div>
+
+
+        <div className="teacher-table-wrapper">
+
+          <table className="teacher-table">
+
+            <thead>
+
+              <tr>
+                <th>Date</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {records.map(
+                (record, index) => (
+
+                  <tr key={index}>
+
+                    <td>{record[0]}</td>
+
+                    <td>{record[1]}</td>
+
+                    <td>{record[2]}</td>
+
+                    <td>
+                      <span className="badge-present">
+                        {record[3]}
+                      </span>
+                    </td>
+
+                    <td>
+                      <span className="badge-absent">
+                        {record[4]}
+                      </span>
+                    </td>
+
+                    <td>
+                      <button className="view-button">
+                        View
+                      </button>
+                    </td>
+
+                  </tr>
+
+                )
+              )}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+    </>
+  );
+}
+
+
+/* =====================================================
+   ASSIGNMENTS
+===================================================== */
+
+function Assignments() {
+
+  const [showForm, setShowForm] =
+    useState(false);
+
+  const [assignments, setAssignments] =
+    useState([
+      {
+        title:
+          "Database Normalization Assignment",
+        className:
+          "BCA 1st Semester",
+        subject: "DBMS",
+        due: "30 Aug 2026",
+        submitted: 32,
+        total: 40,
+      },
+      {
+        title:
+          "Java Inheritance Assignment",
+        className:
+          "BCA 2nd Semester",
+        subject: "Java",
+        due: "02 Sep 2026",
+        submitted: 25,
+        total: 38,
+      },
+      {
+        title:
+          "Process Management",
+        className:
+          "BCA 3rd Semester",
+        subject: "Operating Systems",
+        due: "05 Sep 2026",
+        submitted: 30,
+        total: 42,
+      },
+    ]);
+
+  const [newAssignment, setNewAssignment] =
+    useState({
+      title: "",
+      className: "BCA 1st Semester",
+      subject: "DBMS",
+      due: "",
+      description: "",
+    });
+
+  const createAssignment = (e) => {
+
+    e.preventDefault();
+
+    const assignment = {
+      ...newAssignment,
+      submitted: 0,
+      total: 40,
+    };
+
+    setAssignments([
+      assignment,
+      ...assignments,
+    ]);
+
+    setNewAssignment({
+      title: "",
+      className: "BCA 1st Semester",
+      subject: "DBMS",
+      due: "",
+      description: "",
+    });
+
+    setShowForm(false);
+  };
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <div>
+
+          <h1>Assignments</h1>
+
+          <p>
+            Create and manage class assignments.
+          </p>
+
+        </div>
+
+        <button
+          className="primary-action-button"
+          onClick={() =>
+            setShowForm(!showForm)
+          }
+        >
+          + Create Assignment
+        </button>
+
+      </div>
+
+
+      {showForm && (
+
+        <section className="teacher-panel assignment-form">
+
+          <h2>
+            Create Assignment
+          </h2>
+
+          <form onSubmit={createAssignment}>
+
+            <div className="form-two-columns">
+
+              <div>
+                <label>
+                  Class
+                </label>
+
+                <select
+                  value={newAssignment.className}
+                  onChange={(e) =>
+                    setNewAssignment({
+                      ...newAssignment,
+                      className:
+                        e.target.value,
+                    })
+                  }
+                >
+                  <option>
+                    BCA 1st Semester
+                  </option>
+
+                  <option>
+                    BCA 2nd Semester
+                  </option>
+
+                  <option>
+                    BCA 3rd Semester
+                  </option>
+                </select>
+              </div>
+
+
+              <div>
+                <label>
+                  Subject
+                </label>
+
+                <select
+                  value={newAssignment.subject}
+                  onChange={(e) =>
+                    setNewAssignment({
+                      ...newAssignment,
+                      subject:
+                        e.target.value,
+                    })
+                  }
+                >
+                  <option>DBMS</option>
+                  <option>Java</option>
+                  <option>Operating Systems</option>
+                  <option>Web Technology</option>
+                </select>
+              </div>
+
+            </div>
+
+
+            <label>
+              Assignment Title
+            </label>
+
+            <input
+              type="text"
+              placeholder="Enter assignment title"
+              value={newAssignment.title}
+              onChange={(e) =>
+                setNewAssignment({
+                  ...newAssignment,
+                  title: e.target.value,
+                })
+              }
+              required
+            />
+
+
+            <label>
+              Description
+            </label>
+
+            <textarea
+              placeholder="Write assignment instructions..."
+              value={newAssignment.description}
+              onChange={(e) =>
+                setNewAssignment({
+                  ...newAssignment,
+                  description:
+                    e.target.value,
+                })
+              }
+            />
+
+
+            <label>
+              Due Date
+            </label>
+
+            <input
+              type="date"
+              value={newAssignment.due}
+              onChange={(e) =>
+                setNewAssignment({
+                  ...newAssignment,
+                  due: e.target.value,
+                })
+              }
+              required
+            />
+
+
+            <div className="form-actions">
+
+              <button
+                type="button"
+                className="cancel-button"
+                onClick={() =>
+                  setShowForm(false)
+                }
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                className="save-button"
+              >
+                Create Assignment
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      )}
+
+
+      <div className="assignment-grid">
+
+        {assignments.map(
+          (assignment, index) => (
+
+            <div
+              className="assignment-card"
+              key={index}
+            >
+
+              <div className="assignment-icon">
+                ▣
+              </div>
+
+              <div className="assignment-content">
+
+                <span className="assignment-subject">
+                  {assignment.className} •{" "}
+                  {assignment.subject}
+                </span>
+
+                <h2>
+                  {assignment.title}
+                </h2>
+
+                <p>
+                  Complete the assigned task
+                  before the deadline.
+                </p>
+
+                <div className="assignment-meta">
+
+                  <span>
+                    Due: {assignment.due}
+                  </span>
+
+                  <span>
+                    {assignment.submitted}/
+                    {assignment.total} submitted
+                  </span>
+
+                </div>
+
+                <div className="assignment-progress">
+
+                  <div
+                    style={{
+                      width: `${
+                        (assignment.submitted /
+                          assignment.total) *
+                        100
+                      }%`,
+                    }}
+                  ></div>
+
+                </div>
+
+              </div>
+
+              <div className="assignment-actions">
+
+                <button>
+                  View
+                </button>
+
+                <button>
+                  Edit
+                </button>
+
+              </div>
+
+            </div>
+
+          )
+        )}
+
+      </div>
+
+    </>
+  );
+}
+
+
+/* =====================================================
+   LEAVE NOTES
+===================================================== */
+
+function LeaveNotes() {
+
+  const [leaves, setLeaves] =
+    useState([
+      {
+        id: 1,
+        student: "Bishwash Dhakal",
+        className: "BCA 1st Sem",
+        date: "29 Aug 2026",
+        reason: "Medical appointment",
+        status: "Pending",
+      },
+      {
+        id: 2,
+        student: "Ram Sharma",
+        className: "BCA 1st Sem",
+        date: "30 Aug 2026",
+        reason: "Family function",
+        status: "Approved",
+      },
+      {
+        id: 3,
+        student: "Sita Thapa",
+        className: "BCA 2nd Sem",
+        date: "31 Aug 2026",
+        reason: "Personal work",
+        status: "Pending",
+      },
+      {
+        id: 4,
+        student: "Hari Nepal",
+        className: "BCA 3rd Sem",
+        date: "01 Sep 2026",
+        reason: "Travel",
+        status: "Rejected",
+      },
+    ]);
+
+  const updateLeave = (id, status) => {
+
+    setLeaves(
+      leaves.map((leave) =>
+        leave.id === id
+          ? { ...leave, status }
+          : leave
+      )
+    );
+  };
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <h1>Leave Notes</h1>
+
+        <p>
+          Review and manage student leave requests.
+        </p>
+
+      </div>
+
+
+      <section className="teacher-panel">
+
+        <div className="teacher-table-wrapper">
+
+          <table className="teacher-table">
+
+            <thead>
+
+              <tr>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Leave Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {leaves.map((leave) => (
+
+                <tr key={leave.id}>
+
+                  <td>
+                    <strong>
+                      {leave.student}
+                    </strong>
+                  </td>
+
+                  <td>
+                    {leave.className}
+                  </td>
+
+                  <td>
+                    {leave.date}
+                  </td>
+
+                  <td>
+                    {leave.reason}
+                  </td>
+
+                  <td>
+
+                    <span
+                      className={`leave-status ${leave.status.toLowerCase()}`}
+                    >
+                      {leave.status}
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    {leave.status ===
+                      "Pending" && (
+
+                      <div className="leave-actions">
+
+                        <button
+                          className="approve-button"
+                          onClick={() =>
+                            updateLeave(
+                              leave.id,
+                              "Approved"
+                            )
+                          }
+                        >
+                          Approve
+                        </button>
+
+                        <button
+                          className="reject-button"
+                          onClick={() =>
+                            updateLeave(
+                              leave.id,
+                              "Rejected"
+                            )
+                          }
+                        >
+                          Reject
+                        </button>
+
+                      </div>
+
+                    )}
+
+                  </td>
+
+                </tr>
+
+              ))}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+    </>
+  );
+}
+
+
+/* =====================================================
+   TEACHER NOTICES
+===================================================== */
+
+function TeacherNotices() {
+
+  const [showForm, setShowForm] =
+    useState(false);
+
+  const [notices, setNotices] =
+    useState([
+      {
+        title:
+          "Internal Exam Schedule",
+        className:
+          "BCA 1st Semester",
+        date: "28 Aug 2026",
+        description:
+          "Internal examinations will begin from 5 September.",
+      },
+      {
+        title:
+          "Assignment Submission Reminder",
+        className:
+          "BCA 2nd Semester",
+        date: "27 Aug 2026",
+        description:
+          "Please submit your Java assignment before the deadline.",
+      },
+    ]);
+
+  const [newNotice, setNewNotice] =
+    useState({
+      title: "",
+      className: "All Classes",
+      description: "",
+    });
+
+  const createNotice = (e) => {
+
+    e.preventDefault();
+
+    setNotices([
+      {
+        ...newNotice,
+        date: "29 Aug 2026",
+      },
+      ...notices,
+    ]);
+
+    setNewNotice({
+      title: "",
+      className: "All Classes",
+      description: "",
+    });
+
+    setShowForm(false);
+  };
+
+  return (
+    <>
+      <div className="teacher-page-heading">
+
+        <div>
+
+          <h1>Notices</h1>
+
+          <p>
+            Create announcements for your students.
+          </p>
+
+        </div>
+
+        <button
+          className="primary-action-button"
+          onClick={() =>
+            setShowForm(!showForm)
+          }
+        >
+          + Create Notice
+        </button>
+
+      </div>
+
+
+      {showForm && (
+
+        <section className="teacher-panel notice-form">
+
+          <h2>
+            Create Notice
+          </h2>
+
+          <form onSubmit={createNotice}>
+
+            <label>
+              Notice Title
+            </label>
+
+            <input
+              type="text"
+              placeholder="Enter notice title"
+              value={newNotice.title}
+              onChange={(e) =>
+                setNewNotice({
+                  ...newNotice,
+                  title: e.target.value,
+                })
+              }
+              required
+            />
+
+            <label>
+              Class
+            </label>
+
+            <select
+              value={newNotice.className}
+              onChange={(e) =>
+                setNewNotice({
+                  ...newNotice,
+                  className:
+                    e.target.value,
+                })
+              }
+            >
+              <option>All Classes</option>
+              <option>BCA 1st Semester</option>
+              <option>BCA 2nd Semester</option>
+              <option>BCA 3rd Semester</option>
+            </select>
+
+            <label>
+              Notice
+            </label>
+
+            <textarea
+              placeholder="Write your announcement..."
+              value={newNotice.description}
+              onChange={(e) =>
+                setNewNotice({
+                  ...newNotice,
+                  description:
+                    e.target.value,
+                })
+              }
+              required
+            />
+
+            <div className="form-actions">
+
+              <button
+                type="button"
+                className="cancel-button"
+                onClick={() =>
+                  setShowForm(false)
+                }
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                className="save-button"
+              >
+                Publish Notice
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      )}
+
+
+      <div className="notice-page-grid">
+
+        {notices.map((notice, index) => (
+
+          <div
+            className="teacher-notice-card"
+            key={index}
+          >
+
+            <div className="notice-card-icon">
+              ▱
+            </div>
+
+            <div>
+
+              <span>
+                {notice.className}
+              </span>
+
+              <h2>
+                {notice.title}
+              </h2>
+
+              <p>
+                {notice.description}
+              </p>
+
+              <small>
+                {notice.date}
+              </small>
+
+            </div>
+
+          </div>
+
+        ))}
+
+      </div>
+
+    </>
+  );
+}
 
 
 /* =========================
@@ -1102,21 +2773,41 @@ function ProfilePage() {
 
 function App() {
 
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [userRole, setUserRole] = useState(null);
 
-  if (!loggedIn) {
+  if (!userRole) {
     return (
       <AuthPage
-        onLogin={() => setLoggedIn(true)}
+        onLogin={(role) => setUserRole(role)}
       />
     );
   }
 
-  return (
-    <StudentPortal
-      onLogout={() => setLoggedIn(false)}
-    />
-  );
+  if (userRole === "Student") {
+    return (
+      <StudentPortal
+        onLogout={() => setUserRole(null)}
+      />
+    );
+  }
+
+  if (userRole === "Teacher") {
+    return (
+      <TeacherPortal
+        onLogout={() => setUserRole(null)}
+      />
+    );
+  }
+
+  if (userRole === "Admin") {
+    return (
+      <AdminDashboard
+        onLogout={() => setUserRole(null)}
+      />
+    );
+  }
+
+  return null;
 }
 
 export default App;
